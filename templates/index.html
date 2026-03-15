@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema PDV</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div id="toast"></div>
+    <h1><i class="fa-solid fa-wine-bottle"></i> Sistema PDV </h1>
+    <div class="tabs">
+        <a href="#" class="tab-btn" data-tab="tab-categorias"><i class="fa-solid fa-layer-group"></i> Categoria</a>
+        <a href="#" class="tab-btn" data-tab="tab-produtos"><i class="fa-solid fa-box"></i> Produto</a>
+        <a href="#" class="tab-btn" data-tab="tab-clientes"><i class="fa-solid fa-user"></i> Cliente</a>
+        <a href="#" class="tab-btn" data-tab="tab-vendedores"><i class="fa-solid fa-user-tie"></i> Vendedor</a>
+        <a href="/vendedores/ranking?format=html" class="tab-btn"><i class="fa-solid fa-crown"></i> Ranking</a>
+        <a href="#" class="tab-btn" data-tab="tab-realizar-venda"><i class="fa-solid fa-cart-shopping"></i> Realizar Venda</a>
+        <a href="#" class="tab-btn" data-tab="tab-vendas"><i class="fa-solid fa-chart-line"></i> Vendas</a>
+        <a href="#" class="tab-btn" data-tab="tab-caixa"><i class="fa-solid fa-vault"></i> Caixa</a>
+        <a href="#" class="tab-btn" data-tab="tab-relatorios"><i class="fa-solid fa-file-lines"></i> Relatórios</a>
+        <a href="#" class="tab-btn" data-tab="tab-dashboard"><i class="fa-solid fa-tachometer-alt"></i> Gestor</a>
+        <a href="/fornecedores" class="tab-btn"><i class="fa-solid fa-truck"></i> Fornecedores</a>
+        <a href="/lotes" class="tab-btn"><i class="fa-solid fa-boxes-stacked"></i> Lotes</a>
+        <a href="/contas_pagar/pagina" class="tab-btn"><i class="fa-solid fa-money-bill-wave"></i> Contas a Pagar</a>
+        <a href="/promocoes/pagina" class="tab-btn"><i class="fa-solid fa-tags"></i> Promoções</a>
+    </div>
+
+    <div class="container">
+        <!-- Categoria -->
+        <div class="tab-content active" id="tab-categorias">
+            <div class="form-container">
+                <h2><i class="fa-solid fa-layer-group"></i> Adicionar Categoria</h2>
+                <form id="category-form">
+                    <input type="text" id="category-name" placeholder="Nome da Categoria" required>
+                    <button type="submit"><i class="fa-solid fa-plus"></i> Adicionar</button>
+                </form>
+                <h2><i class="fa-solid fa-list"></i> Categorias</h2>
+                <ul id="category-list"></ul>
+            </div>
+        </div>
+
+        <!-- Produto -->
+        <div class="tab-content" id="tab-produtos">
+            <div class="form-container">
+                <h2><i class="fa-solid fa-box"></i> Adicionar Produto</h2>
+                <form id="product-form">
+                    <input type="text" id="product-name" placeholder="Nome do Produto" required>
+                    <input type="text" id="product-category" placeholder="Nome da Categoria" required>
+                    <input type="hidden" id="product-category-id">
+                    <input type="text" id="purchase-price" placeholder="Valor de Compra" required>
+                    <input type="text" id="selling-price" placeholder="Valor de Venda" required>
+                    <input type="number" id="product-quantity" placeholder="Quantidade" required>
+                    <button type="submit"><i class="fa-solid fa-plus"></i> Adicionar</button>
+                </form>
+                <h2><i class="fa-solid fa-list"></i> Produtos</h2>
+                <ul id="product-list"></ul>
+            </div>
+            <div class="form-container editar-produto">
+                <h3><i class="fa-solid fa-pen-to-square"></i> Editar Produto</h3>
+                <form id="edit-product-form">
+                    <div class="form-group">
+                        <label for="edit-product-id">ID do Produto:</label>
+                        <input type="number" id="edit-product-id" placeholder="Digite o ID do Produto" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-product-name">Nome do Produto:</label>
+                        <input type="text" id="edit-product-name" placeholder="Digite o Nome do Produto" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-product-category-id">ID da Categoria:</label>
+                        <input type="number" id="edit-product-category-id" placeholder="Digite o ID da Categoria" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-purchase-price">Preço de Custo:</label>
+                        <input type="number" step="0.01" id="edit-purchase-price" placeholder="Digite o Preço de Custo" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-selling-price">Preço de Venda:</label>
+                        <input type="number" step="0.01" id="edit-selling-price" placeholder="Digite o Preço de Venda" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-product-quantity">Quantidade:</label>
+                        <input type="number" id="edit-product-quantity" placeholder="Digite a Quantidade" required />
+                    </div>
+                    <button id="edit-product-button" type="submit"><i class="fa-solid fa-pen-to-square"></i> Editar Produto</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Cliente -->
+        <div class="tab-content" id="tab-clientes">
+            <div class="form-container">
+                <h2><i class="fa-solid fa-user-plus"></i> Cadastrar Cliente</h2>
+                <form id="client-form">
+                    <input type="text" id="client-name" placeholder="Nome do Cliente" required>
+                    <input type="text" id="client-cpf" placeholder="CPF" required>
+                    <input type="date" id="client-birthdate" placeholder="Data de Nascimento" required>
+                    <input type="text" id="client-phone" placeholder="Telefone">
+                    <input type="email" id="client-email" placeholder="Email" required>
+                    <button type="submit"><i class="fa-solid fa-plus"></i> Cadastrar</button>
+                </form>
+                <h2><i class="fa-solid fa-users"></i> Clientes</h2>
+                <ul id="client-list"></ul>
+            </div>
+        </div>
+
+        <!-- Vendedor -->
+        <div class="tab-content" id="tab-vendedores">
+            <div class="form-container">
+                <h2><i class="fa-solid fa-user-tie"></i> Adicionar Vendedor</h2>
+                <form id="vendor-form">
+                    <input type="text" id="vendor-name" placeholder="Nome do Vendedor" required>
+                    <input type="email" id="vendor-email" placeholder="Email do Vendedor" required>
+                    <input type="text" id="vendor-phone" placeholder="Telefone do Vendedor">
+                    <button type="submit"><i class="fa-solid fa-plus"></i> Adicionar</button>
+                </form>
+                <h2><i class="fa-solid fa-users"></i> Vendedores</h2>
+                <ul id="vendor-list"></ul>
+            </div>
+        </div>
+
+        <!-- Realizar Venda -->
+        <div class="tab-content" id="tab-realizar-venda">
+            <div class="form-container">
+                <h2><i class="fa-solid fa-cash-register"></i> Realizar Venda</h2>
+                <form id="sales-form">
+                    <div id="products-container">
+                        <div class="product-item">
+                            <input type="text" class="product-name" placeholder="Nome do Produto" required>
+                            <input type="number" class="product-quantity" placeholder="Quantidade" required>
+                        </div>
+                    </div>
+                    <button type="button" id="add-product"><i class="fa-solid fa-plus"></i> Adicionar Produto</button>
+                    <select id="payment-method" required>
+                        <option value="">Selecione a Forma de Pagamento</option>
+                        <option value="Dinheiro">Dinheiro</option>
+                        <option value="Pix">Pix</option>
+                        <option value="Débito">Débito</option>
+                        <option value="Crédito">Crédito</option>
+                    </select>
+                    <input type="text" id="sales-vendor-id" placeholder="ID do Vendedor" required>
+                    <select id="sales-client-id">
+                        <option value="">Selecione o Cliente (opcional)</option>
+                    </select>
+                    <div id="fidelidade-status"></div>
+                    <button type="submit"><i class="fa-solid fa-cart-shopping"></i> Realizar Venda</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Vendas (Relatório de Vendas) -->
+        <div class="tab-content" id="tab-vendas">
+            <div class="form-container">
+                <h2><i class="fa-solid fa-chart-line"></i> Relatório de Vendas</h2>
+                <ul id="sales-report"></ul>
+            </div>
+        </div>
+
+        <!-- Caixa -->
+        <div class="tab-content" id="tab-caixa">
+            <div class="form-container">
+                <h2><i class="fa-solid fa-vault"></i> Controle de Caixa</h2>
+                <div class="button-group">
+                    <button id="open-cash-register"><i class="fa-solid fa-door-open"></i> Abrir Caixa</button>
+                    <button id="close-cash-register" disabled><i class="fa-solid fa-door-closed"></i> Fechar Caixa</button>
+                    <button id="refresh-cash-register"><i class="fa-solid fa-rotate"></i> Atualizar Caixa</button>
+                </div>
+                <div id="cash-register-status">
+                    <p><strong>Status do Caixa:</strong> <span id="cash-register-state">Fechado</span></p>
+                </div>
+                <h3>Total Vendido no Dia</h3>
+                <p>R$ <span id="total-sold-today">0.00</span></p>
+                <h3>Lucro Diário</h3>
+                <p>R$ <span id="daily-profit">0.00</span></p>
+            </div>
+            <div class="form-container">
+                <h2><i class="fa-solid fa-calendar-day"></i> Vendas Diárias</h2>
+                <div class="button-group">
+                    <button id="daily-sales-refresh"><i class="fa-solid fa-rotate"></i> Atualizar</button>
+                </div>
+                <ul id="daily-sales-summary">
+                    <li class="daily-summary-row"><strong>Total de Vendas:</strong> <span>R$ <span id="daily-total-sales">0.00</span></span></li>
+                    <li class="daily-summary-row"><strong>Lucro Total:</strong> <span>R$ <span id="daily-total-profit">0.00</span></span></li>
+                    <li class="daily-summary-row"><strong>Formas de Pagamento:</strong></li>
+                    <ul id="daily-payment-methods"></ul>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Relatórios Extras -->
+        <div class="tab-content" id="tab-relatorios">
+            <div class="relatorios">
+                <h2><i class="fa-solid fa-file-lines"></i> Relatórios</h2>
+                <!-- Relatório por Período -->
+                <div>
+                    <h3><i class="fa-solid fa-calendar-days"></i> Relatório por Período</h3>
+                    <label for="inicio">Início:</label>
+                    <input type="date" id="inicio" />
+                    <label for="fim">Fim:</label>
+                    <input type="date" id="fim" />
+                    <button id="gerar-relatorio-periodo"><i class="fa-solid fa-file-lines"></i> Gerar Relatório</button>
+                    <div id="resultado-periodo"></div>
+                </div>
+                <!-- Relatório por Vendedor -->
+                <div>
+                    <h3><i class="fa-solid fa-user-tie"></i> Relatório por Vendedor</h3>
+                    <label for="vendedor-id">Vendedor:</label>
+                    <input type="text" id="vendedor-id" placeholder="ID do Vendedor" />
+                    <button id="gerar-relatorio-vendedor"><i class="fa-solid fa-file-lines"></i> Gerar Relatório</button>
+                    <div id="resultado-vendedor"></div>
+                </div>
+                <!-- Relatório por Produto -->
+                <div>
+                    <h3><i class="fa-solid fa-box"></i> Relatório por Produto</h3>
+                    <button id="gerar-relatorio-produto"><i class="fa-solid fa-file-lines"></i> Gerar Relatório</button>
+                    <div id="resultado-produto"></div>
+                </div>
+                <!-- Relatório de Estoque Baixo -->
+                <div class="form-container">
+                    <h3><i class="fa-solid fa-triangle-exclamation"></i> Relatório de Estoque Baixo</h3>
+                    <label for="low-stock-limit">Limite de Estoque:</label>
+                    <input type="number" id="low-stock-limit" placeholder="Digite o limite de estoque" />
+                    <button id="low-stock-button"><i class="fa-solid fa-file-lines"></i> Gerar Relatório</button>
+                    <button id="stock-summary-button"><i class="fa-solid fa-boxes-stacked"></i> Mostrar Resumo de Estoque</button>
+                    <button id="valor-estoque-button"><i class="fa-solid fa-coins"></i> Mostrar Valor do Estoque</button>
+                    <div id="estoque-resumo" style="margin-top:10px;"></div>
+                    <div id="valor-estoque" style="margin-top:10px;"></div>
+                    <ul id="low-stock-list"></ul>
+                </div>
+                <!-- Relatório por Cliente -->
+                <div>
+                    <h3><i class="fa-solid fa-user"></i> Relatório por Cliente</h3>
+                    <label for="cliente-relatorio-id">Cliente:</label>
+                    <select id="cliente-relatorio-id">
+                        <option value="">Selecione o Cliente</option>
+                    </select>
+                    <button id="gerar-relatorio-cliente"><i class="fa-solid fa-file-lines"></i> Gerar Relatório</button>
+                    <div id="resultado-cliente"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard (nova aba) -->
+        <div class="tab-content" id="tab-dashboard">
+            <div class="form-container"> 
+                <h2><i class="fa-solid fa-tachometer-alt"></i> Dados</h2>
+                <div id="dashboard-kpis" style="display:flex;gap:16px;flex-wrap:wrap;">
+                    <div class="kpi-card" id="kpi-vendas-diarias" style="padding:10px;border:1px solid #ddd;border-radius:6px;min-width:180px;">
+                        <h4>Vendas Hoje</h4>
+                        <p>R$ <span id="kpi-vendas-diarias-valor">0.00</span></p>
+                    </div>
+                    <div class="kpi-card" id="kpi-valor-estoque" style="padding:10px;border:1px solid #ddd;border-radius:6px;min-width:180px;">
+                        <h4>Valor do Estoque (Custo)</h4>
+                        <p>R$ <span id="kpi-valor-estoque-valor">0.00</span></p>
+                    </div>
+                    <div class="kpi-card" id="kpi-estoque-baixo" style="padding:10px;border:1px solid #ddd;border-radius:6px;min-width:180px;">
+                        <h4>Produtos abaixo do limite</h4>
+                        <p><span id="kpi-estoque-baixo-valor">0</span></p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script src="{{ url_for('static', filename='tabs.js') }}"></script>
+</body>
+</html>

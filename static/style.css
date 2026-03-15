@@ -1,0 +1,303 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(120deg, #f8f8f8 0%, #e8e0e6 100%);
+    min-height: 100vh;
+    color: #333;
+}
+
+h1, h2, h3 {
+    text-align: center;
+    color: #3700ff;
+    margin-bottom: 10px;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+    margin: 30px auto;
+    max-width: 1200px;
+}
+
+.form-container {
+    background: #fff;
+    padding: 24px 20px;
+    border-radius: 14px;
+    box-shadow: 0 4px 24px rgba(139,0,0,0.08);
+    width: 350px;
+    min-width: 280px;
+    margin-bottom: 24px;
+    transition: box-shadow 0.2s;
+}
+
+.form-container:hover {
+    box-shadow: 0 8px 32px rgba(139,0,0,0.13);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+input, select {
+    padding: 10px 12px;
+    border: 1px solid #d1bcbc;
+    border-radius: 6px;
+    font-size: 15px;
+    background: #faf8fa;
+    transition: border-color 0.2s;
+}
+
+input:focus, select:focus {
+    border-color: #3700ff;
+    outline: none;
+}
+
+input:required:invalid {
+    border-color: #3700ff;
+}
+
+button {
+    padding: 10px 0;
+    border: none;
+    border-radius: 6px;
+    background: linear-gradient(90deg, #220afd 60%, #2704f1 100%);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 6px;
+    transition: background 0.2s, transform 0.1s;
+}
+
+button:hover {
+    background: linear-gradient(90deg, #3700ff; 60%, #3700ff 100%);
+    transform: translateY(-2px) scale(1.03);
+}
+
+ul {
+    list-style: none;
+    margin-top: 10px;
+}
+
+li {
+    background: #f6eaea;
+    margin-bottom: 7px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 15px;
+}
+
+li button {
+    background: #3700ff;
+    font-size: 13px;
+    padding: 5px 10px;
+    border-radius: 4px;
+    margin-left: 8px;
+    transition: background 0.2s;
+}
+
+li button.edit-product {
+    background: #3700ff;
+}
+
+li button:hover {
+    background: #3700ff;
+}
+
+.home-link {
+    color: #3700ff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.home-link:hover {
+    color: #3700ff;
+    text-decoration: underline;
+}
+
+.relatorios {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: center;
+    margin: 30px auto;
+    padding: 24px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 4px 24px rgba(139,0,0,0.08);
+    max-width: 900px;
+}
+
+.relatorios > div,
+.relatorios .form-container {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 4px 24px rgba(139,0,0,0.08);
+    padding: 20px 24px;
+    margin-bottom: 0;
+}
+
+.relatorios h2, .relatorios h3 {
+    text-align: center;
+    color: #3700ff;
+    margin-bottom: 18px;
+    font-weight: 700;
+}
+
+.relatorios label {
+    font-weight: 500;
+    color: #3700ff;
+    margin-right: 8px;
+}
+
+.relatorios input, .relatorios select {
+    margin-bottom: 10px;
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #d1bcbc;
+    background: #faf8fa;
+    font-size: 15px;
+}
+
+.relatorios button {
+    width: 100%;
+    margin-top: 8px;
+    margin-bottom: 0;
+    padding: 10px 0;
+    font-size: 16px;
+}
+
+.relatorios .form-container {
+    background: #f9f6f6;
+    box-shadow: none;
+    border: 1.5px solid #f3dede;
+}
+
+#toast {
+    display: none;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    padding: 16px 24px;
+    background: #3700ff;
+    color: #fff;
+    border-radius: 8px;
+    font-weight: 600;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+}
+
+/* Abas */
+.tabs {
+    display: flex;
+    border-bottom: 2px solid #3700ff;
+    margin-bottom: 24px;
+    gap: 0;
+}
+.tab-btn {
+    background: none;
+    border: none;
+    outline: none;
+    padding: 14px 28px;
+    font-size: 16px;
+    color: #3700ff;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 14px 14px 0 0;
+    transition: background 0.2s, color 0.2s;
+}
+.tab-btn.active, .tab-btn:hover {
+    background: #fff;
+    color: #3700ff;
+    border-bottom: 2px solid #fff;
+}
+.tab-content {
+    display: none;
+}
+.tab-content.active {
+    display: block;
+}
+
+.editar-produto form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.editar-produto .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.editar-produto label {
+    font-weight: 500;
+    color: #3700ff;
+}
+
+.editar-produto input {
+    width: 100%;
+    font-size: 15px;
+}
+
+@media (max-width: 900px) {
+    .container {
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+    }
+    .form-container, .relatorios {
+        width: 98%;
+        min-width: unset;
+    }
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    background: #f4f4f4;
+}
+::-webkit-scrollbar-thumb {
+    background: #d1bcbc;
+    border-radius: 6px;
+}
+
+.form-container .button-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.form-container .button-group button {
+    margin-top: 0;
+    flex: 1 1 auto;
+}
+
+.daily-summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f6eaea;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    font-size: 15px;
+}
